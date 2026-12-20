@@ -2,13 +2,9 @@ import random
 import copy
 import datetime
 
-reds : int = 20
-greens : int = 20
-blues : int = 20
-oranges : int = 20
-purples : int = 10
-handsize : int = 6
-rolledhands : int = 10000000
+suits = []
+handsize : int
+rolledhands : int
 
 heldreds : int
 heldgreens : int
@@ -60,29 +56,38 @@ class Main:
 
     starttime = datetime.datetime.now()
 
-    for i in range(reds):
-        deck.append(0)
+    suitcount = int(input("# of suits in the deck: "))
 
-    for i in range(blues):
-        deck.append(1)
+    deck = [0] * suitcount
 
-    for i in range(greens):
-        deck.append(2)
+    print(deck)
 
-    for i in range(oranges):
-        deck.append(3)
+    for i in range(suitcount):
+        deck[i] = int(input(f"# of suit {i + 1} in the deck: "))
 
-    for i in range(purples):
-        deck.append(4)
+    handsize = int(input("# of cards in a hand: "))
 
     rolledhands = int(input("# of hand samples: "))
 
     for k in range(rolledhands):
         deckcopy = copy.deepcopy(deck)
-        hand = [0, 0, 0, 0, 0]
+        hand = [0] * suitcount
 
         for i in range(handsize):
-            hand[deckcopy.pop(random.randint(0,len(deckcopy)-1))] += 1
+            cardsum = 0
+            randpos = random.randint(0,sum(deckcopy)-1)
+            for j in range(len(deckcopy)):
+                #test if a 0 check is faster or slower
+                print(deckcopy[j] + cardsum, randpos)
+                if deckcopy[j] + cardsum < randpos:
+                    cardsum += deckcopy[j]
+                else:
+                    print("greater")
+                    deckcopy[j] -= 1
+                    hand[j] += 1
+                    break
+
+        print(hand)
         
         handcount(hand)
         checkedhands += 1
