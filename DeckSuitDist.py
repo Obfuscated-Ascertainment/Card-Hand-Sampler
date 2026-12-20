@@ -1,6 +1,6 @@
 import random
 import copy
-import datetime
+import time
 
 suits = []
 handsize : int
@@ -54,13 +54,11 @@ class Main:
             finalhanddist[11] += 1
         
 
-    starttime = datetime.datetime.now()
+    starttime = time.time()
 
     suitcount = int(input("# of suits in the deck: "))
 
     deck = [0] * suitcount
-
-    print(deck)
 
     for i in range(suitcount):
         deck[i] = int(input(f"# of suit {i + 1} in the deck: "))
@@ -77,17 +75,12 @@ class Main:
             cardsum = 0
             randpos = random.randint(0,sum(deckcopy)-1)
             for j in range(len(deckcopy)):
-                #test if a 0 check is faster or slower
-                print(deckcopy[j] + cardsum, randpos)
                 if deckcopy[j] + cardsum < randpos:
                     cardsum += deckcopy[j]
                 else:
-                    print("greater")
                     deckcopy[j] -= 1
                     hand[j] += 1
                     break
-
-        print(hand)
         
         handcount(hand)
         checkedhands += 1
@@ -98,4 +91,4 @@ class Main:
             print(float(finalhanddist[i])/float(checkedhands), " of " ,handtypes[i])
 
 
-    print(datetime.datetime.now() - starttime)
+    print(time.time() - starttime)
